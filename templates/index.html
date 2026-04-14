@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hybrid Cryptography Visualizer</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <!-- Modern Typography from Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&family=Fira+Code:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="background-animation"></div>
+
+    <div class="container">
+        <header>
+            <h1>Hybrid Cryptography Visualizer</h1>
+            <p>Step-by-Step Visualization of AES-128 & RSA-2048</p>
+        </header>
+
+        <main>
+            <!-- Step 1: Input -->
+            <section class="panel glass" id="inputSection">
+                <h2>1. Alice's Message</h2>
+                <textarea id="messageInput" placeholder="Enter a secret message for Bob..."></textarea>
+                <div class="control-actions">
+                    <button id="processBtn">Initialize Setup</button>
+                </div>
+            </section>
+
+            <!-- Step 2: Alice's Process -->
+            <section class="panel glass step-panel" id="aliceProcessPanel" style="display: none;">
+                <h2>2. Alice's Encryption Engine</h2>
+                <div class="micro-steps">
+                    <div class="m-step" id="mStep1">
+                        <div class="m-icon">🔑</div>
+                        <div class="m-info">
+                            <div class="m-text">Generate random AES-128 Key</div>
+                            <div class="m-desc">A fast symmetric key is created for the payload.</div>
+                            <div class="step-data" id="data-aes-key"></div>
+                        </div>
+                        <div class="m-status">Waiting...</div>
+                    </div>
+                    <div class="m-step" id="mStep2">
+                        <div class="m-icon">🔐</div>
+                        <div class="m-info">
+                            <div class="m-text">Encrypt Message with AES-GCM</div>
+                            <div class="m-desc">The message is converted to Ciphertext with an Auth Tag.</div>
+                            <div class="step-data" id="data-ciphertext"></div>
+                            <div class="step-data" id="data-tag"></div>
+                        </div>
+                        <div class="m-status">Waiting...</div>
+                    </div>
+                    <div class="m-step" id="mStep3">
+                        <div class="m-icon">🛡️</div>
+                        <div class="m-info">
+                            <div class="m-text">Encrypt AES Key with RSA Public Key</div>
+                            <div class="m-desc">Bob's Public Key locks the AES Key so only Bob can read it.</div>
+                            <div class="step-data" id="data-encrypted-key"></div>
+                        </div>
+                        <div class="m-status">Waiting...</div>
+                    </div>
+                </div>
+                <div class="control-actions stage-end">
+                    <button id="nextBtn1" class="primary-btn next-btn-stage" style="display: none;">Move to Transport &rarr;</button>
+                </div>
+            </section>
+
+            <!-- Step 3: Transfer & Bundle -->
+            <section class="panel glass" id="animationPanel" style="display: none;">
+                <h2>3. Secure Channel Transmission</h2>
+                <div class="transfer-animation">
+                    <div class="node alice">Alice</div>
+                    <div class="path">
+                        <div class="packet" id="dataPacket">📦</div>
+                    </div>
+                    <div class="node bob">Bob</div>
+                </div>
+                
+                <div class="code-window" id="bundleWindow" style="opacity: 0; transition: opacity 1s;">
+                    <div class="window-header">
+                        <span class="dot red"></span>
+                        <span class="dot yellow"></span>
+                        <span class="dot green"></span>
+                        <span class="window-title">encrypted_payload.json</span>
+                    </div>
+                    <pre><code id="jsonOutput"></code></pre>
+                </div>
+                <div class="control-actions stage-end">
+                    <button id="nextBtn2" class="primary-btn next-btn-stage" style="display: none;">Deliver to Bob &rarr;</button>
+                </div>
+            </section>
+
+            <!-- Step 4: Bob's Process -->
+            <section class="panel glass step-panel" id="bobProcessPanel" style="display: none;">
+                <h2>4. Bob's Decryption Engine</h2>
+                <div class="micro-steps">
+                    <div class="m-step" id="mStep4">
+                        <div class="m-icon">🗝️</div>
+                        <div class="m-info">
+                            <div class="m-text">Decrypt AES Key with RSA Private Key</div>
+                            <div class="m-desc">Bob uses his secret Private Key to extract the AES Key.</div>
+                            <div class="step-data" id="data-recovered-key"></div>
+                        </div>
+                        <div class="m-status">Waiting...</div>
+                    </div>
+                    <div class="m-step" id="mStep5">
+                        <div class="m-icon">🔓</div>
+                        <div class="m-info">
+                            <div class="m-text">Decrypt Message Ciphertext (AES)</div>
+                            <div class="m-desc">The extracted AES Key unlocks the original message.</div>
+                            <div class="step-data" id="data-verify-status"></div>
+                        </div>
+                        <div class="m-status">Waiting...</div>
+                    </div>
+                </div>
+                <div class="control-actions stage-end">
+                    <button id="nextBtn3" class="primary-btn next-btn-stage" style="display: none;">Show Result &rarr;</button>
+                </div>
+            </section>
+
+            <!-- Step 5: Output -->
+            <section class="panel glass" id="outputPanel" style="display: none;">
+                <h2>5. Decrypted Message</h2>
+                <div class="decrypted-message" id="decryptedOutput"></div>
+            </section>
+        </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

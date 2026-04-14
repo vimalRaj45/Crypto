@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Tamil Nadu Data Fetch</title>
+</head>
+<body>
+
+<h2>Tamil Nadu Data (API)</h2>
+<button onclick="loadData()">Fetch Data</button>
+
+<pre id="output"></pre>
+
+<script>
+async function loadData() {
+  try {
+    const res = await fetch(
+      "https://api.data.gov.in/resource/common-service-centers-csc-tamil-nadu-open-api?api-key=YOUR_API_KEY&format=json"
+    );
+
+    const data = await res.json();
+
+    document.getElementById("output").textContent =
+      JSON.stringify(data.records.slice(0,5), null, 2);
+
+  } catch (err) {
+    console.error(err);
+  }
+}
+</script>
+
+</body>
+</html>
